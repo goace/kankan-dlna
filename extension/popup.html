@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>看看新闻投屏</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icon.svg" alt="">
+        <div>
+          <h1>看看新闻投屏</h1>
+          <p>本机中转 · 局域网固定地址</p>
+        </div>
+      </header>
+
+      <section class="panel" aria-labelledby="source-title">
+        <div class="section-title">
+          <h2 id="source-title">节目源</h2>
+          <div class="section-actions">
+            <span id="source-badge" class="badge">检查中</span>
+            <button id="rescan-button" class="text-button" type="button">重新扫描</button>
+          </div>
+        </div>
+        <p id="channel-name" class="primary">尚未捕获频道</p>
+        <p id="stream-path" class="muted">打开目标页面并播放频道</p>
+      </section>
+
+      <section class="panel native-panel" aria-labelledby="native-title">
+        <div class="section-title">
+          <h2 id="native-title">本地程序</h2>
+          <span id="native-badge" class="badge">未检查</span>
+        </div>
+        <p id="native-detail" class="muted">打开扩展后检查 Native Messaging</p>
+      </section>
+
+      <section class="panel" aria-labelledby="device-title">
+        <div class="section-title">
+          <h2 id="device-title">接收器</h2>
+          <button id="discover-button" class="text-button" type="button">查找</button>
+        </div>
+        <label class="sr-only" for="device-select">选择接收器</label>
+        <select id="device-select">
+          <option value="">尚未查找设备</option>
+        </select>
+        <p class="hint">查找与节目源无关，未捕获频道也可以查找。只在主动点击后访问局域网。</p>
+      </section>
+
+      <section class="status" aria-live="polite">
+        <span id="status-dot" class="dot"></span>
+        <div>
+          <p id="status-text">等待操作</p>
+          <code id="playback-path"></code>
+          <p id="playback-stats" class="muted"></p>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="start-button" class="primary-button" type="button">开始投屏</button>
+        <button id="stop-button" class="secondary-button" type="button">停止</button>
+      </div>
+
+      <p id="message" class="message" role="alert"></p>
+
+      <details>
+        <summary>使用说明</summary>
+        <ol>
+          <li>在 Chrome 或 Edge 打开看看新闻回看页面。保持该标签页为当前标签页。</li>
+          <li>播放东方卫视 4K。扩展会捕获当前短签名 HLS 请求，不保存 URL。</li>
+          <li>点击“查找”，选择 LeanCast，再点击“开始投屏”。</li>
+          <li>同频道签名刷新时电视地址保持不变。切台后重新点击“开始投屏”。</li>
+        </ol>
+      </details>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

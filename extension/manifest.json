@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "看看新闻投屏（本地）",
+  "short_name": "看看新闻投屏",
+  "version": "0.2.3",
+  "description": "把看看新闻回看页面中的 HLS 直播通过本地 Mac 中转投送到 LeanCast。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtwHsR63ylPQNhub79OjQAK0DpDOJpLzqa9N+CmHpGNfFA7FNTHdAGN9RQFumsjK7efaQ0BT0fiuArVP0LjDokrm25SMYgwIA9mdvDljYzfKysqKsQs/MZSreElAtsI16eS8M8IRT6DewtT77y355BRAaTcsNelM7eeLIkhn5XYNBd7V/JfqyW1N1YUdwPATpUuZyCmblYAGu679WS39vEvKwnaU3k4Z+PQXm6qNVTheoNIsMjhNBhM5jjQGKmwAxbSoLIL1sxp972klIKcZIjASZdC/W9zrE6eFRWFZc+ip0L3honGI/T2TN7MPCsizwkaSyuL5UM/svW61Wz3FW0wIDAQAB",
+  "action": {
+    "default_title": "看看新闻投屏",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "nativeMessaging",
+    "scripting",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://live.kankanews.com/*",
+    "https://*.kksmg.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://live.kankanews.com/huikan/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

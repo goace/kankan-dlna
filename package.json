@@ -1,0 +1,22 @@
+{
+  "name": "kankan-dlna",
+  "version": "0.2.3",
+  "private": true,
+  "license": "MIT",
+  "author": "马道宽 (Ace)",
+  "description": "看看新闻 macOS Chrome and Edge DLNA casting extension and isolated relay",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "health": "node native/kankan-dlna-host.js --health",
+    "verify": "node scripts/verify.js",
+    "test:edge": "node tests/isolated-browser-smoke.mjs edge",
+    "test:chrome": "node tests/isolated-browser-smoke.mjs chrome",
+    "test:package": "node tests/package-smoke.mjs",
+    "cast:live": "node tests/live-edge-cast.mjs",
+    "discover:live": "node scripts/live-discover.js",
+    "package": "node scripts/package.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
